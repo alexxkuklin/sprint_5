@@ -56,3 +56,5 @@ class TestLion {
         Mockito.verify(predator, Mockito.times(1)).eatMeat();
     }
 }
+
+

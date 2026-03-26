@@ -40,3 +40,5 @@ class TestAnimal {
         assertEquals("Неизвестный вид животного, используйте значение Травоядное или Хищник", exception.getMessage());
     }
 }
+
+
