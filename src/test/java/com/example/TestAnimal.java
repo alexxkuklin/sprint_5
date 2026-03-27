@@ -17,20 +17,19 @@ class TestAnimal {
 
     @Test
     void getFamily_ShouldReturnFamilyInfo() {
-        String family = animal.getFamily();
-        assertTrue(family.contains("кошачьи"));
-        assertTrue(family.contains("псовые"));
+        String expected = "Существует несколько семейств: заячьи, беличьи, мышиные, кошачьи, псовые, медвежьи, куньи";
+        assertEquals(expected, animal.getFamily());
     }
 
     @ParameterizedTest
     @CsvSource({
-            "Травоядное, Трава",
-            "Хищник, Животные"
+            "Травоядное, Трава|Различные растения",
+            "Хищник, Животные|Птицы|Рыба"
     })
-    void getFood_ValidKind_ShouldReturnCorrectFood(String animalKind, String expectedFirstFood) throws Exception {
-        List<String> food = animal.getFood(animalKind);
-        assertFalse(food.isEmpty());
-        assertEquals(expectedFirstFood, food.get(0));
+    void getFood_ValidKind_ShouldReturnCorrectFood(String animalKind, String expectedFoodString) throws Exception {
+        List<String> expected = List.of(expectedFoodString.split("\\|"));
+        List<String> actual = animal.getFood(animalKind);
+        assertEquals(expected, actual);
     }
 
     @ParameterizedTest
